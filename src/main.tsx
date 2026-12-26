@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/vazirmatn";
 import "./style.css";
+import logo from "../docs/assets/logo.png";
 import {
-  Check,
   CalendarDays,
   BookOpen,
   Moon,
@@ -315,7 +315,7 @@ function App() {
     <main className={dark ? "dark" : ""}>
       <header>
         <strong className="brand">
-          <Check size={36} strokeWidth={4} />
+          <img src={logo} alt="" width="44" height="44" />
           RyTasks
         </strong>
         <a href="#calendar" aria-current={!inMeetings ? "page" : undefined}>

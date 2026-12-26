@@ -13,6 +13,9 @@ try {
     await page.goto(process.argv[2] || "http://localhost:5174");
     await page.locator(".task").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
+    const logo = page.locator("header .brand img");
+    await logo.evaluate((image) => image.decode());
+    assert.equal(await logo.getAttribute("src"), await page.locator('link[rel="icon"]').getAttribute("href"));
     const shot = async (label) => {
       assert(
         await page.evaluate(

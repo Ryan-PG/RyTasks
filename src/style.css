@@ -280,7 +280,10 @@ header button {
   font-size: 26px;
   direction: ltr;
 }
-.brand svg,
+.brand img {
+  display: block;
+  object-fit: contain;
+}
 .tab {
   color: var(--accent);
 }
@@ -430,6 +433,10 @@ nav button[aria-label] {
   }
   .brand {
     font-size: 20px;
+  }
+  .brand img {
+    width: 36px;
+    height: 36px;
   }
   header a {
     font-size: 14px;
