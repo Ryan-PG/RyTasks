@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "meetingId": "m-20261219-01",
+  "heldAt": "2026-12-19T10:00:00+03:30",
+  "title": "برنامه‌ریزی تیم",
+  "events": [
+    {
+      "eventId": "e01",
+      "type": "create",
+      "taskId": "m-20261219-01-t01",
+      "changes": {
+        "title": "طراحی فرم ثبت کالا",
+        "ownerId": "p01",
+        "status": "in_progress",
+        "startedOn": "2026-12-19",
+        "dueOn": "2026-12-21"
+      },
+      "evidence": "سارا گفت طراحی فرم را امروز شروع کرده و دوشنبه تحویل می‌دهد."
+    }
+  ],
+  "needsReview": []
+}
