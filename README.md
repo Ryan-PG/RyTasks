@@ -50,13 +50,15 @@ Select **هفتهٔ نمونه** to see the sample week starting December 26, 20
 
 Open **Meetings** in the header and choose a session. Each entry shows confirmed attendees, completed and upcoming work, editing notes and approved changes. Optional attendees contain unique people IDs and editing contains instructions. The work lists use the final event for each task in that meeting. The address `#meetings/<meetingId>` opens that session directly.
 
-For optional display notes, add a UTF-8 Markdown file beside the approved JSON with the same base name. See [the example](data/meetings/2026-12-23_m-20261223-01.md). Only paired files are included. Use `demo/meetings/` for demo notes. Markdown supports headings, lists, emphasis and code. Raw HTML, MDX execution, external images and clickable links are disabled. Notes never alter task status.
+For optional display notes, add a UTF-8 Markdown file beside the approved JSON with the same base name. See [the example](data/meetings/2026-12-23_m-20261223-01.md). Standalone notes named `YYYY-MM-DD_meetingId.md` also appear in the archive. Use `demo/meetings/` for demo notes. Markdown supports headings, lists, emphasis and code. Raw HTML, MDX execution, external images and clickable links are disabled. Notes never alter task status.
 
-**Every paired note is included in the site bundle.** Publish only reviewed excerpts. Keep transcripts, private drafts and review items outside these files.
+**Every published note is included in the site bundle.** Publish only reviewed excerpts. Keep transcripts, private drafts and review items outside these files.
 
 ## Meeting workflow
 
-For an agent-assisted import, save the candidate as `inbox/meeting.json` and ask the agent to read and run [prompts/import-meeting.md](prompts/import-meeting.md). Review its report and approve the exact file before registration.
+For batch import, place approved JSON and Markdown files in `inbox/` and ask the agent to read and run [prompts/import-meeting.md](prompts/import-meeting.md). For manual use, run `npm run preview:inbox` and then the exact `npm run import:meetings -- <token>` command printed by the preview. The importer sorts by meeting date, verifies each copy, builds and refreshes the context before removing imported originals. Pair files by base name. For standalone Markdown, include a date in the filename or a line such as `Date: 2026-12-26`. Other file types stay in the inbox.
+
+For a single manual import, follow these steps.
 
 1. Open **Meeting creation guide** to read the [guide](rules.md) and copy a prompt with the meeting details. Switch languages with the header control. Keep recordings, transcripts and notes private. Before using real data, replace the example records and maintain stable IDs and aliases in `data/people.json`.
 2. Run `npm run context`. In NotebookLM, select the recording and `generated/notebook-context.md`. Fill in the meeting ID, title, time with offset, recording file and optional confirmed participants. Choose **Copy prompt** and paste it into NotebookLM. The [English](prompts/notebooklm-en.md) and [Persian](prompts/notebooklm-fa.md) prompts request Persian JSON.
@@ -148,4 +150,4 @@ Check **Deployments** for the new commit and open the meeting week to confirm th
 
 To restore an earlier production version, go to **Deployments → All deployments**, open the three-dot menu on the desired successful production deployment and select **Rollback to this deployment**. Revert the corresponding Git change so the next build preserves the fix. [Cloudflare rollbacks](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
-[Logo](docs/assets/logo.png) · [Project guide](agent.md) · [Progress](progress.md)
+[Logo](docs/assets/logo.png) · [Project guide](agent.md)
