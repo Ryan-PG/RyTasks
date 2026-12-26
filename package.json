@@ -12,7 +12,9 @@
     "test": "tsx --test tests/*.test.ts",
     "validate": "tsx scripts/cli.ts validate",
     "context": "tsx scripts/cli.ts context",
-    "preview:meeting": "tsx scripts/cli.ts preview"
+    "preview:meeting": "tsx scripts/cli.ts preview",
+    "preview:inbox": "tsx scripts/import.ts preview",
+    "import:meetings": "tsx scripts/import.ts apply"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "^5.2.0",

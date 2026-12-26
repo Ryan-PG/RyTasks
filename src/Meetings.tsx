@@ -60,6 +60,9 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
   const next = work.filter(
     (task) => task.status !== "done" && task.status !== "cancelled",
   );
+  const displayTime = (heldAt: string) =>
+    heldAt.length === 10 ? date(heldAt, true) : time(heldAt);
+  const noteOnly = selected.heldAt.length === 10;
   const notes = Object.hasOwn(data.notes, selected.meetingId)
     ? data.notes[selected.meetingId]
     : undefined;
@@ -74,7 +77,7 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
             aria-current={m === selected ? "page" : undefined}
           >
             <strong dir="auto">{m.title}</strong>
-            <small>{time(m.heldAt)}</small>
+            <small>{displayTime(m.heldAt)}</small>
             <bdi>{m.meetingId}</bdi>
           </a>
         ))}
@@ -82,40 +85,58 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
       <article key={selected.meetingId}>
         <h2 dir="auto">{selected.title}</h2>
         <span>
-          {time(selected.heldAt)} · <bdi>{selected.meetingId}</bdi>
+          {displayTime(selected.heldAt)} · <bdi>{selected.meetingId}</bdi>
         </span>
-        <div className="attendees">
-          <strong>{t.attendees}</strong>
-          {selected.attendees?.length ? (
-            selected.attendees.map((id) => (
-              <bdi key={id}>{value("ownerId", id)}</bdi>
-            ))
-          ) : (
-            <span>{t.unknown}</span>
-          )}
-        </div>
-        <div className="meetingSummary">
-          {[completed, next].map((items, index) => (
-            <section key={index}>
-              <h3>{index === 0 ? t.completed : t.nextSteps}</h3>
-              {items.length ? (
+        {!noteOnly && (
+          <>
+            <div className="attendees">
+              <strong>{t.attendees}</strong>
+              {selected.attendees?.length ? (
+                selected.attendees.map((id) => (
+                  <bdi key={id}>{value("ownerId", id)}</bdi>
+                ))
+              ) : (
+                <span>{t.unknown}</span>
+              )}
+            </div>
+            <div className="meetingSummary">
+              {[completed, next].map((items, index) => (
+                <section key={index}>
+                  <h3>{index === 0 ? t.completed : t.nextSteps}</h3>
+                  {items.length ? (
+                    <ul>
+                      {items.map((task) => (
+                        <li key={task.id}>
+                          <bdi>{task.title}</bdi> ·{" "}
+                          <bdi>{value("ownerId", task.ownerId)}</bdi>
+                          {index === 0 &&
+                            task.completedOn &&
+                            " · " + date(task.completedOn)}
+                          {index === 1 &&
+                            task.dueOn &&
+                            " · " + t.due + " " + date(task.dueOn)}
+                          {task.status === "blocked" && (
+                            <>
+                              {" "}
+                              · {t.statuses.blocked} · <bdi>{task.blocker}</bdi>
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span>{t.missing}</span>
+                  )}
+                </section>
+              ))}
+            </div>
+            <section className="editing">
+              <h3>{t.editing}</h3>
+              {selected.editing?.length ? (
                 <ul>
-                  {items.map((task) => (
-                    <li key={task.id}>
-                      <bdi>{task.title}</bdi> ·{" "}
-                      <bdi>{value("ownerId", task.ownerId)}</bdi>
-                      {index === 0 &&
-                        task.completedOn &&
-                        " · " + date(task.completedOn)}
-                      {index === 1 &&
-                        task.dueOn &&
-                        " · " + t.due + " " + date(task.dueOn)}
-                      {task.status === "blocked" && (
-                        <>
-                          {" "}
-                          · {t.statuses.blocked} · <bdi>{task.blocker}</bdi>
-                        </>
-                      )}
+                  {selected.editing.map((item) => (
+                    <li key={item}>
+                      <bdi>{item}</bdi>
                     </li>
                   ))}
                 </ul>
@@ -123,22 +144,8 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
                 <span>{t.missing}</span>
               )}
             </section>
-          ))}
-        </div>
-        <section className="editing">
-          <h3>{t.editing}</h3>
-          {selected.editing?.length ? (
-            <ul>
-              {selected.editing.map((item) => (
-                <li key={item}>
-                  <bdi>{item}</bdi>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <span>{t.missing}</span>
-          )}
-        </section>
+          </>
+        )}
         {notes && (
           <section dir="auto" className="notes" aria-label={t.notes}>
             <Markdown
@@ -152,25 +159,31 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
             </Markdown>
           </section>
         )}
-        <h3>
-          {t.changes} · {number(selected.events.length)}
-        </h3>
-        {!selected.events.length && <p>{t.noChanges}</p>}
-        {selected.events.map((event) => {
-          const entry = history.get(selected.meetingId + "/" + event.eventId)!;
-          return (
-            <section key={event.eventId}>
-              <strong>
-                <bdi>{entry.after.title}</bdi> ·{" "}
-                {event.type === "create" ? t.created : t.updated}
-              </strong>
-              <small>
-                <bdi>{event.taskId}</bdi>
-              </small>
-              <Changes entry={entry} language={language} />
-            </section>
-          );
-        })}
+        {!noteOnly && (
+          <>
+            <h3>
+              {t.changes} · {number(selected.events.length)}
+            </h3>
+            {!selected.events.length && <p>{t.noChanges}</p>}
+            {selected.events.map((event) => {
+              const entry = history.get(
+                selected.meetingId + "/" + event.eventId,
+              )!;
+              return (
+                <section key={event.eventId}>
+                  <strong>
+                    <bdi>{entry.after.title}</bdi> ·{" "}
+                    {event.type === "create" ? t.created : t.updated}
+                  </strong>
+                  <small>
+                    <bdi>{event.taskId}</bdi>
+                  </small>
+                  <Changes entry={entry} language={language} />
+                </section>
+              );
+            })}
+          </>
+        )}
       </article>
     </div>
   );

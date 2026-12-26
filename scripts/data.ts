@@ -7,14 +7,14 @@ type Raw = Meeting & { needsReview: { text: string; reason: string }[] };
 const validate = formats(
   new Ajv({ allErrors: true, strictRequired: false }),
 ).compile<Raw>(schema);
-const read = (file: string) => {
+export const read = (file: string) => {
   try {
     return JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
   } catch (e) {
     throw Error(file + " " + e);
   }
 };
-const canonical = (x: unknown): string =>
+export const canonical = (x: unknown): string =>
   JSON.stringify(x, (_, v) =>
     v && typeof v === "object" && !Array.isArray(v)
       ? Object.fromEntries(
@@ -24,7 +24,7 @@ const canonical = (x: unknown): string =>
         )
       : v,
   );
-export function load(root = "data", extra?: string) {
+export function load(root = "data", extra: string | string[] = []) {
   const people: (Person & { aliases: string[] })[] = read(
     root + "/people.json",
   );
@@ -49,7 +49,7 @@ export function load(root = "data", extra?: string) {
   const paths = new Map<string, string>();
   const contents = new Map<string, string>();
   const review: string[] = [];
-  for (const file of extra ? [...files, extra] : files) {
+  for (const file of [...files, ...[extra].flat()]) {
     const raw = read(file);
     if (!validate(raw))
       throw Error(

@@ -79,6 +79,11 @@ export function MeetingGuide({ language }: { language: Language }) {
       <h2>{fa ? "ثبت خروجی" : "Import the result"}</h2>
       <p>
         {fa
+          ? "برای ثبت چند جلسه، فایل‌های JSON و Markdown را در inbox/ بگذارید و از ایجنت بخواهید prompts/import-meeting.md را اجرا کند. پس از ثبت موفق، فایل‌های واردشده از اینباکس حذف می‌شوند."
+          : "For batch import, place JSON and Markdown files in inbox/ and ask an agent to run prompts/import-meeting.md. Successfully imported files are removed from the inbox."}
+      </p>
+      <p>
+        {fa
           ? "مقادیر داخل کروشه را قبل از ارسال پر کنید. خروجی را در مسیر زیر ذخیره کنید و پیش‌نمایش بگیرید. حاضرین، تسک‌ها، موارد تدوین و ابهام‌ها را با ضبط تطبیق دهید."
           : "Fill in any remaining bracketed values before sending. Save the result to the path below and preview it. Check attendance, tasks, editing notes and review items against the recording."}
       </p>

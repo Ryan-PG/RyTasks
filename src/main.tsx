@@ -17,7 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Meetings, Changes } from "./Meetings";
-import {MeetingGuide} from "./MeetingGuide";
+import { MeetingGuide } from "./MeetingGuide";
 import { localization, type Language } from "./language";
 import data from "virtual:team";
 import {
@@ -184,7 +184,7 @@ function App() {
     asOf = end < today ? end : today;
   const dates = Array.from({ length: 7 }, (_, i) => shift(week, i));
   const latest = meetings
-    .filter((m) => day(m.heldAt) <= asOf)
+    .filter((m) => m.heldAt.length > 10 && day(m.heldAt) <= asOf)
     .sort((a, b) => Date.parse(b.heldAt) - Date.parse(a.heldAt))[0];
   const inWeek = (d?: string | null) => !!d && d >= week && d <= end;
   const delivered = (t: Task) => t.status === "done" && inWeek(t.completedOn);
@@ -528,7 +528,7 @@ function App() {
           wide
           onClose={() => setShowRules(false)}
         >
-          <MeetingGuide language={language}/>
+          <MeetingGuide language={language} />
         </Panel>
       )}
       {!inMeetings && active && (

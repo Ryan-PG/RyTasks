@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { archiveNotes } from "./scripts/notes";
 import { defineConfig } from "vite";
 import { load } from "./scripts/data";
 export default defineConfig(({ mode }) => ({
@@ -36,20 +36,16 @@ export default defineConfig(({ mode }) => ({
         if (id !== "\0virtual:team") return;
         const demo = mode === "demo";
         const { people, meetings, paths } = load(demo ? "demo" : "data");
-        const notes = Object.fromEntries(
-          meetings.flatMap(({ meetingId }) => {
-            const file = paths.get(meetingId)!.replace(/\.json$/, ".md");
-            return existsSync(file)
-              ? [[meetingId, readFileSync(file, "utf8").trim()]]
-              : [];
-          }),
+        const { notes, standalone } = archiveNotes(
+          demo ? "demo" : "data",
+          paths,
         );
         return (
           "export default " +
           JSON.stringify({
             demo,
             people: people.map(({ id, name, role }) => ({ id, name, role })),
-            meetings,
+            meetings: [...meetings, ...standalone],
             notes,
           })
         );

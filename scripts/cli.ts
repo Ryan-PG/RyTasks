@@ -1,35 +1,11 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeContext } from "./context";
 import { load } from "./data";
-import { closed, type Task } from "../src/model";
+
 const [action, file] = process.argv.slice(2);
 const { people, tasks, review, meetings } = load();
 const loadIds = new Set(meetings.map((m) => m.meetingId));
-const line = (t: Task) => [
-  t.id,
-  t.title,
-  t.ownerId,
-  t.status,
-  t.dueOn ?? "unknown",
-  t.startedOn ?? "unknown",
-  t.completedOn ?? "unknown",
-  t.blocker ?? "",
-  t.progress ?? "",
-];
 if (action === "context") {
-  const list = (items: unknown[]) =>
-    items.map((item) => "- " + JSON.stringify(item)).join("\n");
-  const context = [
-    "# RyTasks context",
-    "## People",
-    list(people),
-    "## Open tasks (ID, title, owner, status, due, start, delivery, blocker, progress)",
-    list(tasks.filter((t) => !closed(t)).map(line)),
-    "## Closed tasks (ID, title)",
-    list(tasks.filter(closed).map((t) => [t.id, t.title])),
-  ];
-  mkdirSync("generated", { recursive: true });
-  writeFileSync("generated/notebook-context.md", context.join("\n") + "\n");
-  console.log("generated/notebook-context.md");
+  writeContext(people, tasks);
 } else if (action === "preview") {
   if (!file) throw Error("Specify a meeting JSON file");
   const result = load("data", file);
