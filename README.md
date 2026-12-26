@@ -56,6 +56,8 @@ For optional display notes, add a UTF-8 Markdown file beside the approved JSON w
 
 ## Meeting workflow
 
+For an agent-assisted import, save the candidate as `inbox/meeting.json` and ask the agent to read and run [prompts/import-meeting.md](prompts/import-meeting.md). Review its report and approve the exact file before registration.
+
 1. Open **Meeting creation guide** to read the [guide](rules.md) and copy a prompt with the meeting details. Switch languages with the header control. Keep recordings, transcripts and notes private. Before using real data, replace the example records and maintain stable IDs and aliases in `data/people.json`.
 2. Run `npm run context`. In NotebookLM, select the recording and `generated/notebook-context.md`. Fill in the meeting ID, title, time with offset, recording file and optional confirmed participants. Choose **Copy prompt** and paste it into NotebookLM. The [English](prompts/notebooklm-en.md) and [Persian](prompts/notebooklm-fa.md) prompts request Persian JSON.
 3. Save the JSON object to `inbox/meeting.json`. Compare the preview against the recording. Keep unresolved items in `needsReview`.
