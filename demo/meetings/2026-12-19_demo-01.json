@@ -1,0 +1,61 @@
+{
+  "meetingId": "demo-01",
+  "heldAt": "2026-12-19T10:00:00+03:30",
+  "schemaVersion": 1,
+  "title": "برنامه‌ریزی",
+  "events": [
+    {
+      "eventId": "e5",
+      "type": "create",
+      "taskId": "demo-01-t5",
+      "changes": {
+        "ownerId": "p03",
+        "title": "گزارش فروش",
+        "status": "in_progress",
+        "startedOn": "2026-12-23",
+        "dueOn": "2026-12-25"
+      },
+      "evidence": "تیم برنامهٔ گزارش فروش را تأیید کرد."
+    },
+    {
+      "eventId": "e11",
+      "type": "create",
+      "taskId": "demo-01-t11",
+      "changes": {
+        "ownerId": "p05",
+        "title": "تست نهایی",
+        "status": "in_progress",
+        "startedOn": "2026-12-24",
+        "dueOn": "2026-12-25"
+      },
+      "evidence": "تیم برنامهٔ تست نهایی را تأیید کرد."
+    },
+    {
+      "eventId": "e14",
+      "type": "create",
+      "taskId": "demo-01-t14",
+      "changes": {
+        "ownerId": "p01",
+        "title": "بازبینی معماری و مستندسازی مسیر ثبت سفارش برای نسخهٔ آزمایشی",
+        "status": "in_progress",
+        "startedOn": "2026-12-24",
+        "dueOn": "2026-12-29"
+      },
+      "evidence": "تیم برنامهٔ بازبینی معماری و مستندسازی مسیر ثبت سفارش برای نسخهٔ آزمایشی را تأیید کرد."
+    },
+    {
+      "eventId": "e16",
+      "type": "create",
+      "taskId": "demo-01-t16",
+      "changes": {
+        "ownerId": "p03",
+        "title": "آماده‌سازی محیط",
+        "status": "in_progress",
+        "startedOn": "2026-12-19",
+        "dueOn": "2026-12-21"
+      },
+      "evidence": "تیم برنامهٔ آماده‌سازی محیط را تأیید کرد."
+    }
+  ],
+  "needsReview": []
+}

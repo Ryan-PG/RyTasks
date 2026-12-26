@@ -1,0 +1,191 @@
+{
+  "meetingId": "demo-02",
+  "heldAt": "2026-12-26T09:30:00+03:30",
+  "schemaVersion": 1,
+  "title": "پیگیری تیم",
+  "events": [
+    {
+      "eventId": "e0",
+      "type": "create",
+      "taskId": "demo-02-t0",
+      "changes": {
+        "ownerId": "p01",
+        "title": "طراحی دیتابیس",
+        "status": "done",
+        "startedOn": "2026-12-26",
+        "dueOn": "2026-12-26",
+        "completedOn": "2026-12-26"
+      },
+      "evidence": "تیم برنامهٔ طراحی دیتابیس را تأیید کرد."
+    },
+    {
+      "eventId": "e1",
+      "type": "create",
+      "taskId": "demo-02-t1",
+      "changes": {
+        "ownerId": "p01",
+        "title": "پیاده‌سازی تقویم",
+        "status": "in_progress",
+        "startedOn": "2026-12-29",
+        "dueOn": "2026-12-31"
+      },
+      "evidence": "تیم برنامهٔ پیاده‌سازی تقویم را تأیید کرد."
+    },
+    {
+      "eventId": "e2",
+      "type": "create",
+      "taskId": "demo-02-t2",
+      "changes": {
+        "ownerId": "p02",
+        "title": "وایرفریم داشبورد",
+        "status": "done",
+        "startedOn": "2026-12-26",
+        "dueOn": "2026-12-26",
+        "completedOn": "2026-12-26"
+      },
+      "evidence": "تیم برنامهٔ وایرفریم داشبورد را تأیید کرد."
+    },
+    {
+      "eventId": "e3",
+      "type": "create",
+      "taskId": "demo-02-t3",
+      "changes": {
+        "ownerId": "p02",
+        "title": "طراحی نسخه موبایل",
+        "status": "in_progress",
+        "startedOn": "2026-12-29",
+        "dueOn": "2026-12-30"
+      },
+      "evidence": "تیم برنامهٔ طراحی نسخه موبایل را تأیید کرد."
+    },
+    {
+      "eventId": "e4",
+      "type": "create",
+      "taskId": "demo-02-t4",
+      "changes": {
+        "ownerId": "p03",
+        "title": "درگاه پرداخت",
+        "status": "blocked",
+        "startedOn": "2026-12-26",
+        "dueOn": "2026-12-30",
+        "blocker": "دسترسی به محیط تست"
+      },
+      "evidence": "تیم برنامهٔ درگاه پرداخت را تأیید کرد."
+    },
+    {
+      "eventId": "e6",
+      "type": "create",
+      "taskId": "demo-02-t6",
+      "changes": {
+        "ownerId": "p04",
+        "title": "فرم ورود",
+        "status": "done",
+        "startedOn": "2026-12-26",
+        "dueOn": "2026-12-26",
+        "completedOn": "2026-12-26"
+      },
+      "evidence": "تیم برنامهٔ فرم ورود را تأیید کرد."
+    },
+    {
+      "eventId": "e7",
+      "type": "create",
+      "taskId": "demo-02-t7",
+      "changes": {
+        "ownerId": "p04",
+        "title": "اتصال به سرور",
+        "status": "in_progress",
+        "startedOn": "2026-12-28",
+        "dueOn": "2026-12-29"
+      },
+      "evidence": "تیم برنامهٔ اتصال به سرور را تأیید کرد."
+    },
+    {
+      "eventId": "e8",
+      "type": "create",
+      "taskId": "demo-02-t8",
+      "changes": {
+        "ownerId": "p04",
+        "title": "بازبینی کد",
+        "status": "todo",
+        "startedOn": "2026-12-30",
+        "dueOn": "2027-01-03"
+      },
+      "evidence": "تیم برنامهٔ بازبینی کد را تأیید کرد."
+    },
+    {
+      "eventId": "e9",
+      "type": "create",
+      "taskId": "demo-02-t9",
+      "changes": {
+        "ownerId": "p05",
+        "title": "تست پرداخت",
+        "status": "done",
+        "startedOn": "2026-12-26",
+        "dueOn": "2026-12-26",
+        "completedOn": "2026-12-26"
+      },
+      "evidence": "تیم برنامهٔ تست پرداخت را تأیید کرد."
+    },
+    {
+      "eventId": "e10",
+      "type": "create",
+      "taskId": "demo-02-t10",
+      "changes": {
+        "ownerId": "p05",
+        "title": "فیلتر تسک‌ها",
+        "status": "in_progress",
+        "startedOn": "2026-12-28",
+        "dueOn": "2026-12-29"
+      },
+      "evidence": "تیم برنامهٔ فیلتر تسک‌ها را تأیید کرد."
+    },
+    {
+      "eventId": "e12",
+      "type": "create",
+      "taskId": "demo-02-t12",
+      "changes": {
+        "ownerId": "p05",
+        "title": "مستندات",
+        "status": "todo",
+        "startedOn": "2026-12-30",
+        "dueOn": "2027-01-03"
+      },
+      "evidence": "تیم برنامهٔ مستندات را تأیید کرد."
+    },
+    {
+      "eventId": "e13",
+      "type": "create",
+      "taskId": "demo-02-t13",
+      "changes": {
+        "ownerId": "p02",
+        "title": "مرور بازخوردها",
+        "status": "in_progress"
+      },
+      "evidence": "تیم برنامهٔ مرور بازخوردها را تأیید کرد."
+    },
+    {
+      "eventId": "e15",
+      "type": "create",
+      "taskId": "demo-02-t15",
+      "changes": {
+        "ownerId": "p01",
+        "title": "International checkout integration and accessibility review",
+        "status": "in_progress",
+        "startedOn": "2026-12-27",
+        "dueOn": "2026-12-30"
+      },
+      "evidence": "تیم برنامهٔ International checkout integration and accessibility review را تأیید کرد."
+    },
+    {
+      "eventId": "transfer",
+      "type": "update",
+      "taskId": "demo-01-t16",
+      "changes": {
+        "ownerId": "p01",
+        "status": "done"
+      },
+      "evidence": "مسئولیت آماده‌سازی به رایان منتقل شد."
+    }
+  ],
+  "needsReview": []
+}
