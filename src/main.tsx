@@ -17,6 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Meetings, Changes } from "./Meetings";
+import {MeetingGuide} from "./MeetingGuide";
 import { localization, type Language } from "./language";
 import data from "virtual:team";
 import {
@@ -136,6 +137,7 @@ function App() {
   const [language, setLanguage] = useState<Language>(() =>
     localStorage.getItem("rytasks-language") === "en" ? "en" : "fa",
   );
+  const [showRules, setShowRules] = useState(false);
   const { t, number, date, days, time } = localization(language);
   const [route, setRoute] = useState(location.hash);
   const inMeetings = route === "#meetings" || route.startsWith("#meetings/");
@@ -323,6 +325,10 @@ function App() {
         <a href="#meetings" aria-current={inMeetings ? "page" : undefined}>
           {t.meetings}
         </a>
+        <button className="rulesButton" onClick={() => setShowRules(true)}>
+          <BookOpen />
+          {t.rules}
+        </button>
         <button
           className="language"
           lang={language === "fa" ? "en" : "fa"}
@@ -514,6 +520,16 @@ function App() {
             )}
           </div>
         </>
+      )}
+      {showRules && (
+        <Panel
+          closeLabel={t.close}
+          title={t.rules}
+          wide
+          onClose={() => setShowRules(false)}
+        >
+          <MeetingGuide language={language}/>
+        </Panel>
       )}
       {!inMeetings && active && (
         <Details
