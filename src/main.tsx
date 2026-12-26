@@ -162,7 +162,12 @@ function App() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const [selected, setSelected] = useState("");
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(
+    () => localStorage.getItem("rytasks-theme") === "dark",
+  );
+  useEffect(() => {
+    localStorage.setItem("rytasks-theme", dark ? "dark" : "light");
+  }, [dark]);
   useEffect(() => {
     const tick = () => {
       const current = day();
