@@ -23,6 +23,8 @@ export type Meeting = {
   title: string;
   heldAt: string;
   events: Event[];
+  attendees?: string[];
+  editing?: string[];
 };
 export type Person = { id: string; name: string; role?: string };
 export type Entry = Event & {

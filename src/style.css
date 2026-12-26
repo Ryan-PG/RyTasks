@@ -716,3 +716,50 @@ header a {
     padding: 10px;
   }
 }
+
+.attendees {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.attendees {
+  margin-block: 20px;
+}
+.attendees bdi {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+.meetingSummary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.meetings article .meetingSummary section {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.meetingSummary h3,
+.editing h3 {
+  margin: 0 0 8px;
+}
+.meetingSummary ul,
+.editing ul {
+  padding-inline-start: 20px;
+  margin: 0;
+}
+.meetingSummary li,
+.editing li {
+  margin-block: 8px;
+}
+.editing {
+  margin-top: 16px;
+}
+@media (max-width: 680px) {
+  .meetingSummary {
+    grid-template-columns: 1fr;
+  }
+}

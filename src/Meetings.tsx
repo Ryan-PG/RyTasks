@@ -49,6 +49,17 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
   const { t, time, number, value, date } = localization(language);
   const selected = ordered.find((m) => m.meetingId === id) ?? ordered[0];
   if (!selected) return <p role="status">{t.noMeetings}</p>;
+  const latest = new Map(
+    selected.events.map((event) => [
+      event.taskId,
+      history.get(selected.meetingId + "/" + event.eventId)!.after,
+    ]),
+  );
+  const work = [...latest].map(([id, task]) => ({ ...task, id }));
+  const completed = work.filter((task) => task.status === "done");
+  const next = work.filter(
+    (task) => task.status !== "done" && task.status !== "cancelled",
+  );
   const notes = Object.hasOwn(data.notes, selected.meetingId)
     ? data.notes[selected.meetingId]
     : undefined;
@@ -73,6 +84,61 @@ export function Meetings({ language, id }: { language: Language; id: string }) {
         <span>
           {time(selected.heldAt)} · <bdi>{selected.meetingId}</bdi>
         </span>
+        <div className="attendees">
+          <strong>{t.attendees}</strong>
+          {selected.attendees?.length ? (
+            selected.attendees.map((id) => (
+              <bdi key={id}>{value("ownerId", id)}</bdi>
+            ))
+          ) : (
+            <span>{t.unknown}</span>
+          )}
+        </div>
+        <div className="meetingSummary">
+          {[completed, next].map((items, index) => (
+            <section key={index}>
+              <h3>{index === 0 ? t.completed : t.nextSteps}</h3>
+              {items.length ? (
+                <ul>
+                  {items.map((task) => (
+                    <li key={task.id}>
+                      <bdi>{task.title}</bdi> ·{" "}
+                      <bdi>{value("ownerId", task.ownerId)}</bdi>
+                      {index === 0 &&
+                        task.completedOn &&
+                        " · " + date(task.completedOn)}
+                      {index === 1 &&
+                        task.dueOn &&
+                        " · " + t.due + " " + date(task.dueOn)}
+                      {task.status === "blocked" && (
+                        <>
+                          {" "}
+                          · {t.statuses.blocked} · <bdi>{task.blocker}</bdi>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <span>{t.missing}</span>
+              )}
+            </section>
+          ))}
+        </div>
+        <section className="editing">
+          <h3>{t.editing}</h3>
+          {selected.editing?.length ? (
+            <ul>
+              {selected.editing.map((item) => (
+                <li key={item}>
+                  <bdi>{item}</bdi>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span>{t.missing}</span>
+          )}
+        </section>
         {notes && (
           <section dir="auto" className="notes" aria-label={t.notes}>
             <Markdown

@@ -36,6 +36,8 @@ if (action === "context") {
   const added = result.meetings.find((m) => !loadIds.has(m.meetingId));
   if (!added) console.log("Already imported");
   else {
+    console.log("Attendees:", added.attendees?.join(", ") || "Unknown");
+    for (const item of added.editing ?? []) console.log("Editing:", item);
     for (const event of added.events) {
       const task = result.tasks.find((t) => t.id === event.taskId)!;
       const entry = task.history.find(

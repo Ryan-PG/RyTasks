@@ -72,6 +72,18 @@ test("Import deduplication, conflict and invalid inputs", (t) => {
   write("meetings/a", raw(second));
   write("meetings/c", raw(first));
   assert.deepEqual(load(root).tasks, tasks);
+  write("meetings/a", {
+    ...raw(second),
+    attendees: ["p01"],
+    editing: ["Trim introduction"],
+  });
+  assert.deepEqual(load(root).meetings[0].attendees, ["p01"]);
+  assert.deepEqual(load(root).meetings[0].editing, ["Trim introduction"]);
+  write("meetings/a", { ...raw(second), attendees: ["missing"] });
+  assert.throws(() => load(root), /attendees\[0\]/);
+  write("meetings/a", { ...raw(second), attendees: ["p01", "p01"] });
+  assert.throws(() => load(root), /attendees/);
+  write("meetings/a", raw(second));
   const extra = structuredClone(raw(first));
   extra.title = "Conflict";
   write("meetings/c", extra);

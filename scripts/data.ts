@@ -72,7 +72,13 @@ export function load(root = "data", extra?: string) {
       title,
       events,
       needsReview,
+      attendees,
+      editing,
     } = raw;
+    attendees?.forEach((id, index) => {
+      if (!people.some((p) => p.id === id))
+        throw Error(file + " attendees[" + index + "]: Unknown person " + id);
+    });
     if (contents.has(meetingId)) {
       if (contents.get(meetingId) !== canonical(raw))
         throw Error(file + " meetingId: Conflict with " + paths.get(meetingId));
@@ -93,6 +99,8 @@ export function load(root = "data", extra?: string) {
       heldAt,
       title,
       events: unique,
+      attendees,
+      editing,
     });
     for (const item of needsReview)
       review.push(file + " " + item.text + " — " + item.reason);

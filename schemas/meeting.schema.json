@@ -29,10 +29,7 @@
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
           },
           "type": {
-            "enum": [
-              "create",
-              "update"
-            ]
+            "enum": ["create", "update"]
           },
           "taskId": {
             "type": "string",
@@ -51,13 +48,7 @@
                 "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
               },
               "status": {
-                "enum": [
-                  "todo",
-                  "in_progress",
-                  "blocked",
-                  "done",
-                  "cancelled"
-                ]
+                "enum": ["todo", "in_progress", "blocked", "done", "cancelled"]
               },
               "startedOn": {
                 "anyOf": [
@@ -129,13 +120,7 @@
             "pattern": "^[0-9]{2,}:[0-5][0-9]:[0-5][0-9]$"
           }
         },
-        "required": [
-          "eventId",
-          "type",
-          "taskId",
-          "changes",
-          "evidence"
-        ],
+        "required": ["eventId", "type", "taskId", "changes", "evidence"],
         "if": {
           "properties": {
             "type": {
@@ -147,11 +132,7 @@
           "properties": {
             "changes": {
               "type": "object",
-              "required": [
-                "title",
-                "ownerId",
-                "status"
-              ]
+              "required": ["title", "ownerId", "status"]
             }
           }
         }
@@ -172,10 +153,24 @@
             "pattern": "\\S"
           }
         },
-        "required": [
-          "text",
-          "reason"
-        ]
+        "required": ["text", "reason"]
+      }
+    },
+    "attendees": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+      }
+    },
+    "editing": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "maxLength": 500
       }
     }
   },
