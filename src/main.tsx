@@ -5,6 +5,7 @@ import "./style.css";
 import {
   Check,
   CalendarDays,
+  BookOpen,
   Moon,
   Sun,
   Flag,
@@ -15,6 +16,7 @@ import {
   ChevronLeft,
   CheckCircle2,
 } from "lucide-react";
+import { Meetings, Changes } from "./Meetings";
 import { localization, type Language } from "./language";
 import data from "virtual:team";
 import {
@@ -124,22 +126,7 @@ function Details({
             <bdi>{entry.meeting.title}</bdi> · {time(entry.meeting.heldAt)}
           </strong>{" "}
           <bdi>{entry.meeting.meetingId}</bdi>
-          <p>
-            <bdi>{value("ownerId", entry.after.ownerId)}</bdi> ·{" "}
-            <bdi>{entry.evidence}</bdi> <bdi>{entry.recordingTime}</bdi>
-          </p>
-          {(Object.keys(entry.changes) as (keyof Fields)[]).map((key) => (
-            <div key={key}>
-              {t[key]} 
-              {entry.type === "update" && (
-                <>
-                  <bdi>{value(key, entry.before[key])}</bdi>{" "}
-                  {language === "fa" ? "←" : "→"}{" "}
-                </>
-              )}
-              <bdi>{value(key, entry.after[key])}</bdi>
-            </div>
-          ))}
+          <Changes entry={entry} language={language} />
         </section>
       ))}
     </Panel>
@@ -150,12 +137,19 @@ function App() {
     localStorage.getItem("rytasks-language") === "en" ? "en" : "fa",
   );
   const { t, number, date, days, time } = localization(language);
+  const [route, setRoute] = useState(location.hash);
+  const inMeetings = route === "#meetings" || route.startsWith("#meetings/");
+  useEffect(() => {
+    const update = () => setRoute(location.hash);
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
-    document.title = t.team + " | RyTasks";
+    document.title = (inMeetings ? t.meetings : t.team) + " | RyTasks";
     localStorage.setItem("rytasks-language", language);
-  }, [language, t]);
+  }, [language, t, inMeetings]);
   const [today, setToday] = useState(() => day());
   const [week, setWeek] = useState(() => saturday(today));
   const [person, setPerson] = useState("");
@@ -322,10 +316,13 @@ function App() {
           <Check size={36} strokeWidth={4} />
           RyTasks
         </strong>
-        <b className="tab">
+        <a href="#calendar" aria-current={!inMeetings ? "page" : undefined}>
           <CalendarDays />
           {t.calendar}
-        </b>
+        </a>
+        <a href="#meetings" aria-current={inMeetings ? "page" : undefined}>
+          {t.meetings}
+        </a>
         <button
           className="language"
           lang={language === "fa" ? "en" : "fa"}
@@ -341,7 +338,10 @@ function App() {
         </button>
       </header>
 
-      <>
+      {inMeetings ? (
+        <Meetings language={language} id={route.slice(10)} />
+      ) : (
+        <>
           <div className="filters">
             <div className="headingText">
               <h1>
@@ -513,8 +513,9 @@ function App() {
               </section>
             )}
           </div>
-      </>
-      {active && (
+        </>
+      )}
+      {!inMeetings && active && (
         <Details
           language={language}
           key={active.id}

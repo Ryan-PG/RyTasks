@@ -98,7 +98,7 @@ export function load(root = "data", extra?: string) {
       review.push(file + " " + item.text + " — " + item.reason);
   }
   try {
-    return { people, meetings, tasks: replay(meetings, people), review };
+    return { people, meetings, tasks: replay(meetings, people), review, paths };
   } catch (e) {
     const msg = (e as Error).message;
     throw Error(paths.get(msg.split(" ")[0]) + " " + msg);

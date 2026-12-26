@@ -1,0 +1,111 @@
+import Markdown from "react-markdown";
+import data from "virtual:team";
+import { replay, type Entry, type Fields } from "./model";
+import { localization, type Language } from "./language";
+
+const ordered = [...data.meetings].sort(
+  (a, b) => Date.parse(b.heldAt) - Date.parse(a.heldAt),
+);
+const history = new Map(
+  replay(data.meetings, data.people).flatMap((task) =>
+    task.history.map(
+      (entry) =>
+        [entry.meeting.meetingId + "/" + entry.eventId, entry] as const,
+    ),
+  ),
+);
+
+export function Changes({
+  entry,
+  language,
+}: {
+  entry: Entry;
+  language: Language;
+}) {
+  const { t, value } = localization(language);
+  return (
+    <>
+      <p>
+        <bdi>{value("ownerId", entry.after.ownerId)}</bdi> ·{" "}
+        <bdi>{entry.evidence}</bdi> <bdi>{entry.recordingTime}</bdi>
+      </p>
+      {(Object.keys(entry.changes) as (keyof Fields)[]).map((key) => (
+        <div key={key}>
+          {t[key]} 
+          {entry.type === "update" && (
+            <>
+              <bdi>{value(key, entry.before[key])}</bdi>{" "}
+              {language === "fa" ? "←" : "→"}{" "}
+            </>
+          )}
+          <bdi>{value(key, entry.after[key])}</bdi>
+        </div>
+      ))}
+    </>
+  );
+}
+
+export function Meetings({ language, id }: { language: Language; id: string }) {
+  const { t, time, number, value, date } = localization(language);
+  const selected = ordered.find((m) => m.meetingId === id) ?? ordered[0];
+  if (!selected) return <p role="status">{t.noMeetings}</p>;
+  const notes = Object.hasOwn(data.notes, selected.meetingId)
+    ? data.notes[selected.meetingId]
+    : undefined;
+  return (
+    <div className="meetings">
+      <aside aria-label={t.selectMeeting}>
+        <h1>{t.meetings}</h1>
+        {ordered.map((m) => (
+          <a
+            key={m.meetingId}
+            href={"#meetings/" + m.meetingId}
+            aria-current={m === selected ? "page" : undefined}
+          >
+            <strong dir="auto">{m.title}</strong>
+            <small>{time(m.heldAt)}</small>
+            <bdi>{m.meetingId}</bdi>
+          </a>
+        ))}
+      </aside>
+      <article key={selected.meetingId}>
+        <h2 dir="auto">{selected.title}</h2>
+        <span>
+          {time(selected.heldAt)} · <bdi>{selected.meetingId}</bdi>
+        </span>
+        {notes && (
+          <section dir="auto" className="notes" aria-label={t.notes}>
+            <Markdown
+              skipHtml
+              components={{
+                img: () => null,
+                a: ({ children }) => <span>{children}</span>,
+              }}
+            >
+              {notes}
+            </Markdown>
+          </section>
+        )}
+        <h3>
+          {t.changes} · {number(selected.events.length)}
+        </h3>
+        {!selected.events.length && <p>{t.noChanges}</p>}
+        {selected.events.map((event) => {
+          const entry = history.get(selected.meetingId + "/" + event.eventId)!;
+          return (
+            <section key={event.eventId}>
+              <strong>
+                <bdi>{entry.after.title}</bdi> ·{" "}
+                {event.type === "create" ? t.created : t.updated}
+              </strong>
+              <small>
+                <bdi>{event.taskId}</bdi>
+              </small>
+              <Changes entry={entry} language={language} />
+            </section>
+          );
+        })}
+      </article>
+    </div>
+  );
+}
