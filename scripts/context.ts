@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { closed, type Person, type Task } from "../src/model";
 
 export function writeContext(people: Person[], tasks: Task[]) {
@@ -26,6 +26,8 @@ export function writeContext(people: Person[], tasks: Task[]) {
     ),
     "## Closed tasks (ID, title)",
     list(tasks.filter(closed).map((t) => [t.id, t.title])),
+    "",
+    readFileSync(new URL("../prompts/meeting-contract.md", import.meta.url), "utf8").trim(),
   ];
   mkdirSync("generated", { recursive: true });
   writeFileSync("generated/notebook-context.md", context.join("\n") + "\n");

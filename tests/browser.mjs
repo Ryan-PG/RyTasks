@@ -43,6 +43,8 @@ try {
       const prompt = await page.locator("dialog textarea").inputValue();
       assert.match(prompt, /m-20261226-09/);
       assert.match(prompt, /notebook-context.md/);
+      assert.ok(prompt.length < 500);
+      assert.doesNotMatch(prompt, /schemaVersion/);
       await page.locator(".promptHeader button").click();
       await page
         .locator("dialog [role=status]")

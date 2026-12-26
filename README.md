@@ -61,7 +61,7 @@ For batch import, place approved JSON and Markdown files in `inbox/` and ask the
 For a single manual import, follow these steps.
 
 1. Open **Meeting creation guide** to read the [guide](rules.md) and copy a prompt with the meeting details. Switch languages with the header control. Keep recordings, transcripts and notes private. Before using real data, replace the example records and maintain stable IDs and aliases in `data/people.json`.
-2. Run `npm run context`. In NotebookLM, select the recording and `generated/notebook-context.md`. Fill in the meeting ID, title, time with offset, recording file and optional confirmed participants. Choose **Copy prompt** and paste it into NotebookLM. The [English](prompts/notebooklm-en.md) and [Persian](prompts/notebooklm-fa.md) prompts request Persian JSON.
+2. Run `npm run context`. In NotebookLM, select the recording and the freshly generated `generated/notebook-context.md` as sources. Deselect older context files. The context includes the [extraction rules and JSON example](prompts/meeting-contract.md). Paste only the short message into chat. Fill in the meeting ID, title, time with offset, recording file and optional confirmed participants. Choose **Copy prompt** and paste it into NotebookLM. The [English](prompts/notebooklm-en.md) and [Persian](prompts/notebooklm-fa.md) prompts request Persian JSON.
 3. Save the JSON object to `inbox/meeting.json`. Compare the preview against the recording. Keep unresolved items in `needsReview`.
 
    ```sh
